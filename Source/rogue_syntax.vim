@@ -17,7 +17,7 @@ if !exists("main_syntax")
 endif
 
 " keyword definitions
-syn keyword rogueClassDecl   module
+syn keyword rogueClassDecl   library
 syn keyword rogueClassDecl   class endClass routine endRoutine aspect enum endEnum
 syn keyword rogueClassDecl   function endFunction
 syn keyword rogueClassDecl   with
@@ -46,7 +46,7 @@ syn match   rogueType         "\$\?\<\u\w*\>\(<<.*>>\)\?\(\[]\)*"
 syn match   rogueType         "Function([^()]*)\(->\)\?"
 syn keyword rogueScopeDecl    local localize
 syn keyword rogueScopeDecl    singleton
-syn keyword rogueStorageClass native essential abstract final compound override propagated foreign preferred mutating
+syn keyword rogueStorageClass native essential abstract final compound critical criticalOverride novel override propagated foreign preferred mutating
 syn keyword rogueStorageClass threadLocal synchronized synchronizable
 syn keyword rogueStorageClass api nonessential
 syn keyword rogueExceptions   throw try catch endTry use endUse
@@ -70,13 +70,15 @@ syn match   rogueDirective    "\$localMacro\>"
 syn match   rogueDirective    "\$requireRogue\>"
 syn match   rogueDirective    "\$sourceFilepath\>"
 syn match   rogueDirective    "\$sourceLine\>"
-syn match   rogueDirective    "\$thisModule\>"
-syn keyword rogueDirective    module
+syn match   rogueDirective    "\$thisLibrary\>"
+syn keyword rogueDirective    library
 syn keyword rogueDirective    uses
-syn match   rogueNumber       "\<\(\d\|_\)\+\(\.\(\d\|_\)\+\)\=\>"
-syn match   rogueNumber       "\<0b[01_]\+\>"
-syn match   rogueNumber       "\<0x\(\x\|_\)\+\>"
-syn match   rogueNumber       "\<0c[01234567_]\+\(\.[01234567_]\+\)\=\>"
+syn match   rogueNumber       "\<\(\d\|_\)\+\.\(\d\|_\)\+\(f\|F\|r\|R\)\?\>"
+syn match   rogueNumber       "\<\(\d\|_\)\+\(f\|F\|r\|R\|i\|I\|L\|l\)\?\>"
+syn match   rogueNumber       "\<0b[01_]\+\(i\|I\|L\|l\)\?\>"
+syn match   rogueNumber       "\<0b[01_]\+L\?L\?\>"
+syn match   rogueNumber       "\<0x\(\x\|_\)\+\(i\|I\|L\|l\)\?\>"
+syn match   rogueNumber       "\<0c[01234567_]\+\(i\|I\|L\|l\)\?\>"
 
 "syn match   rogueIdentifier  "\h\w*"
 "syn match   rogueUserLabelRef  ".\k\+"

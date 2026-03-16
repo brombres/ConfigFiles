@@ -95,9 +95,12 @@ if has("autocmd")
   au BufRead,BufNewFile *.m set filetype=objc
   au BufRead,BufNewFile *.mm set filetype=objcpp
   au BufRead,BufNewFile *.html set filetype=html
-  let g:alternateExtensions_{'m'} = "h"
-  let g:alternateExtensions_{'mm'} = "h"
-  let g:alternateExtensions_{'h'} = "m,mm,c,cpp"
+  au BufRead,BufNewFile *.boss set filetype=boss
+
+  " For the :A plugin
+  "let g:alternateExtensions_{'m'} = "h"
+  "let g:alternateExtensions_{'mm'} = "h"
+  "let g:alternateExtensions_{'h'} = "m,mm,c,cpp"
 
   "autocmd! bufreadpost *.mage set syntax=off
 
@@ -124,30 +127,30 @@ else
 
 endif " has("autocmd")
 
-set diffexpr=MyDiff()
-function MyDiff()
-  let opt = '-a --binary '
-  if &diffopt =~ 'icase' | let opt = opt . '-i ' | endif
-  if &diffopt =~ 'iwhite' | let opt = opt . '-b ' | endif
-  let arg1 = v:fname_in
-  if arg1 =~ ' ' | let arg1 = '"' . arg1 . '"' | endif
-  let arg2 = v:fname_new
-  if arg2 =~ ' ' | let arg2 = '"' . arg2 . '"' | endif
-  let arg3 = v:fname_out
-  if arg3 =~ ' ' | let arg3 = '"' . arg3 . '"' | endif
-  let eq = ''
-  if $VIMRUNTIME =~ ' '
-    if &sh =~ '\<cmd'
-      let cmd = '""' . $VIMRUNTIME . '\diff"'
-      let eq = '"'
-    else
-      let cmd = substitute($VIMRUNTIME, ' ', '" ', '') . '\diff"'
-    endif
-  else
-    let cmd = $VIMRUNTIME . '\diff'
-  endif
-  silent execute '!' . cmd . ' ' . opt . arg1 . ' ' . arg2 . ' > ' . arg3 . eq
-endfunction
+"set diffexpr=MyDiff()
+"function MyDiff()
+"  let opt = '-a --binary '
+"  if &diffopt =~ 'icase' | let opt = opt . '-i ' | endif
+"  if &diffopt =~ 'iwhite' | let opt = opt . '-b ' | endif
+"  let arg1 = v:fname_in
+"  if arg1 =~ ' ' | let arg1 = '"' . arg1 . '"' | endif
+"  let arg2 = v:fname_new
+"  if arg2 =~ ' ' | let arg2 = '"' . arg2 . '"' | endif
+"  let arg3 = v:fname_out
+"  if arg3 =~ ' ' | let arg3 = '"' . arg3 . '"' | endif
+"  let eq = ''
+"  if $VIMRUNTIME =~ ' '
+"    if &sh =~ '\<cmd'
+"      let cmd = '""' . $VIMRUNTIME . '\diff"'
+"      let eq = '"'
+"    else
+"      let cmd = substitute($VIMRUNTIME, ' ', '" ', '') . '\diff"'
+"    endif
+"  else
+"    let cmd = $VIMRUNTIME . '\diff'
+"  endif
+"  silent execute '!' . cmd . ' ' . opt . arg1 . ' ' . arg2 . ' > ' . arg3 . eq
+"endfunction
 
 
 "----Abe's Modified Configuration-------------------------------------
@@ -162,9 +165,8 @@ set completeopt=
 " you've already typed to match that of the word.
 set infercase
 
-" Set the font to 14pt Lucida_Console.
-set guifont=Menlo:h14
-"set guifont=Menlo:h19
+"set guifont=Monaco:h17
+set guifont=Menlo:h17
 
 " Don't start jumping to search matches while you're still typing.
 set noincsearch
@@ -202,14 +204,24 @@ set et  " Expands any tab characters you type to be the corresponding number of 
 "autocmd BufRead,BufNewFile *.cpp set tabstop=2
 "autocmd BufRead,BufNewFile *.cpp set noet
 
+"autocmd BufRead,BufNewFile *.ts set noet
+"autocmd BufRead,BufNewFile *.svelte set noet
+
 autocmd BufRead,BufNewFile *.gd set noet
 autocmd BufRead,BufNewFile *.gd set foldnestmax=1
 autocmd BufRead,BufNewFile *.gd set foldmethod=indent
 
+
+autocmd BufRead,BufNewFile *.cpp set foldnestmax=1
+autocmd BufRead,BufNewFile *.cpp set foldmethod=syntax
+autocmd BufRead,BufNewFile *.h   set foldnestmax=0
+autocmd BufRead,BufNewFile *.h   set foldmethod=manual
+
 autocmd BufRead,BufNewFile *.rogue set foldnestmax=3
 autocmd BufRead,BufNewFile *.rogue set foldmethod=indent
+autocmd BufRead,BufNewFile *.rogue set foldlevel=2
 
-autocmd BufRead,BufNewFile *.swift set shiftwidth=0
+"autocmd BufRead,BufNewFile *.swift set shiftwidth=0
 "autocmd BufRead,BufNewFile *.js set tabstop=4
 "autocmd BufRead,BufNewFile *.js set noet
 
@@ -232,6 +244,11 @@ endfunction
 
 inoremap <Tab> <C-R>=CleverTab()<CR>
 
+" Map ⌘1 - ⌘9 to switch to tabs 1-9
+for i in range(1, 9)
+    execute "noremap <D-" . i . "> :" . i . "tabnext<CR>"
+endfor
+
 set formatoptions=t
 
 " When copying & pasting over a Unix terminal, you may need
@@ -246,7 +263,7 @@ set formatoptions=t
 command CDC cd %:p:h
 
 " Remove trailing whitespace from files
-autocmd FileType c,cpp,java,php,rogue,mage,r2 autocmd BufWritePre <buffer> :%s/\s\+$//e
+autocmd FileType c,cpp,java,php,rogue,boss,mage,r2 autocmd BufWritePre <buffer> :%s/\s\+$//e
 autocmd BufWritePre * :%s/\s\+$//e
 
 set laststatus=2
@@ -333,3 +350,15 @@ if has("gui_running")
     autocmd VimLeavePre * if g:screen_size_restore_pos == 1 | call ScreenSave() | endif
   endif
 endif
+
+" https://github.com/junegunn/vim-plug
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin()
+Plug 'leafOfTree/vim-svelte-plugin'
+Plug 'leafgarland/typescript-vim'
+call plug#end()

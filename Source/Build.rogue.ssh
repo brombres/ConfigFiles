@@ -12,14 +12,16 @@ endRoutine
 
 routine rogo_abe
   # Clears SSH identities and re-adds Abe's identity.
-  execute @|ssh-add -D
-           |ssh-add id_ed25519-abe
+  local cmds = @|ssh-add -D
+                |ssh-add id_ed25519-abe
+  execute cmds
 endRoutine
 
 routine rogo_brom
   # Clears SSH identities and re-adds Brom's identity.
-  execute @|ssh-add -D
-           |ssh-add id_ed25519-brom
+  local cmds = @|ssh-add -D
+                |ssh-add id_ed25519-brom
+  execute cmds
 endRoutine
 
 routine execute( commands:String, error_message=null:String, &suppress_error )->Logical

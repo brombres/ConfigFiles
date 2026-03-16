@@ -1,4 +1,5 @@
-set -o vi
+set -o vi  # set vi/vim mode for command line input
+
 bindkey "^R" history-incremental-search-backward
 
 export HISTFILE=~/.zsh_history
@@ -18,12 +19,15 @@ PROMPT="%~> "
 
 setopt interactive_comments
 
+alias coco="node ~/Projects/Tools/ColorCorrect/src/index.js $@"
+alias cdtmm="cd /Volumes/9288532666/Projects/TomaMiMano/Video/Project"
+alias claudec="claude --continue"
+
 #alias ep="nogui-mvim ~/.zshrc && source ~/.zshrc"
 alias erc="vim ~/.zshrc && source ~/.zshrc"
 
-alias doglog="mvim ~/Dropbox/Documents/Misc/DogLog.txt"
 alias eaa="mvim ~/Dropbox/AnecdotalAbe/Podcasts/Script.txt"
-alias edreams="mvim ~/Dropbox/Documents/DreamJournal/2023.txt"
+alias edreams="mvim ~/Dropbox/Documents/DreamJournal/2025.txt"
 alias evision="mvim ~/Dropbox/Documents/Vision.txt"
 alias eg="mvim ~/Dropbox/Code/Grogo/Build.rogue"
 alias esrc="mvim ~/Dropbox/Documents/Misc/SourceMessages.txt"
@@ -37,25 +41,35 @@ alias ql="qlmanage"
 alias vscode="open -a /Applications/Visual\ Studio\ Code.app \"$@\""
 alias rogolibs="(cdrogue && rogo libs)"
 alias makegif="grogo make gif $1 $2"
+alias ys="grogo ys $@"
 
 alias sshabe="(cd ~/.ssh && rogo abe)"
 alias sshbrom="(cd ~/.ssh && rogo brom)"
 
-alias cdlog="cd ~/Projects/Games/AxorTheMightyGD/Devlog/Week7"
-alias elog="mvim ~/Projects/Games/AxorTheMightyGD/Devlog/Week7/Log.txt"
+DEVLOGPATH=~/Dropbox/Projects/TombSweeper/Devlog/LaunchDebrief
+alias cdlog='cd "$DEVLOGPATH"'
+alias elog='mvim "$DEVLOGPATH/Script.txt"'
 
+export TS=~/Projects/Games/TombSweeper
+
+alias cdts="cd $TS"
+alias cdmm="cd ~/Dropbox/Projects/MinorMiracle"
 alias cdaxor="cd ~/Projects/Games/AxorTheMighty"
+alias cdaxorw="cd ~/Projects/Games/AxorTheMighty/Warlock"
 alias cdaxorgd="cd ~/Projects/Games/AxorTheMightyGD"
 alias cdaxorart="cd ~/Projects/Games/AxorTheMightyArt"
-alias cdboss="cd ~/Projects/Boss"
+alias cdrs="cd ~/Projects/Warlock/Libraries/RogueScript"
 alias cdbrom="cd ~/Projects/Web/brombres"
+alias cdfroley="cd ~/Projects/Tools/Froley"
+alias cdglsc="cd ~/Projects/Tools/GLSC"
+alias cd0x="cd ~/Projects/Tools/0x"
 alias cdpcore="cd ~/Projects/Plasmacore"
 alias cdwarlock="cd ~/Projects/Warlock"
 alias ewarlock="cdwarlock && mvim -p Source/Main.rogue Libraries/Warlock/Libraries/Rogue/Warlock/Warlock.rogue ~/Projects/Games/AxorTheMighty/Libraries/Plasmacore/Libraries/Rogue/Plasmacore/Plasmacore.rogue"
 alias cdplaydate="cd /Users/abe/Developer/PlaydateSDK"
 alias cdr2="cd ~/Projects/R2"
 alias cdrogue="cd ~/Projects/Rogue"
-alias cdtools="cd ~/Projects/Tools"
+alias cdskybound="cd ~/Projects/Skybound/skybound_online_admin"
 alias cdvimage="cd ~/Projects/Tools/Vimage"
 alias notify="say -v Samantha Done"
 alias edraft="mvim ~/Dropbox/Misc/Draft.txt"
@@ -63,6 +77,9 @@ alias edraft="mvim ~/Dropbox/Misc/Draft.txt"
 alias roguelibs="(cdrogue && rogo libs)"
 
 alias gitco="git checkout"
+alias gitca="git commit -a"
+alias gitcam="git commit -am"
+alias gitcm="git commit -m"
 alias gitd="git diff"
 alias gitlog='git log --date=format:"%Y.%m.%d" --pretty=format:"%Cgreen%h%Creset -%C(yellow)%d%Creset %<|($(($COLUMNS-40)))%s %C(cyan)(%cd) %C(green)<%an>%Creset" --abbrev-commit'
 alias gits="git status"
@@ -74,37 +91,37 @@ alias gitcp="git cherry-pick"
 alias dnd="grogo dnd"
 alias demo="grogo demo"
 
-alias h="history -200 | grogo cull history"
+alias h="history -200 | grogo cull history $@"
 alias mvimit="history -20 | grogo mvimit $1"
 alias mvimp="grogo mvimpb $1"
 alias pbj="grogo pbj"
 alias pbp="grogo pbp"
+alias pbs="grogo pbs"
 
 alias godocs="grogo gdoc"
 alias cgrep="grogo cgrep"
 alias rogrep="grogo rogrep"
 
 alias bg="open ~/Dropbox/Programbling/Podcasts/DarkGrayBG.html"
+alias godot="grogo godot $@"
 
-function godot()
-{
-  if [ "$1" ]; then
-    # project filepath given
-    if [ -f "$1/project.godot" ]; then
-      /Users/abe/Projects/Godot/bin/godot.macos.editor.arm64 "$1/project.godot";
-    else
-      /Users/abe/Projects/Godot/bin/godot.macos.editor.arm64 "$1";
-    fi
-  else
-    # no arg; just run godot
-    /Users/abe/Projects/Godot/bin/godot.macos.editor.arm64
-  fi
+alias cdtest="cd ~/Projects/Test"
 
-  #if [ -f "project.godot" ]; then
-  #  echo "project exists";
-  #else
-  #  echo "no bueno";
-  #fi
+# --window-size=1280,1696
+#alias screenshot="/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --headless --disable-gpu --screenshot $1"
+alias screenshot="/Applications/Vivaldi.app/Contents/MacOS/Vivaldi --headless --disable-gpu --screenshot $1"
+
+alias lorem="echo Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+
+# ccd: run `grogo ccd ...` and execute the command it outputs
+function ccd() {
+  local cmd
+  cmd=`grogo ccd $@` || return $?
+
+  # Optional: if grogo sometimes prints nothing, just do nothing.
+  [[ -n "$cmd" ]] || return 0
+
+  eval "$cmd"
 }
 
 function gitrmbranch()
@@ -116,6 +133,18 @@ function gitrmbranch()
 function gitdx()
 {
   git diff -- . \'!$1\'
+}
+
+function cdtools()
+{
+  cd ~/Projects/Tools
+  if [ ! -z "$1" ]; then cd $1; fi
+}
+
+function cdgames()
+{
+  cd ~/Projects/Games
+  if [ ! -z "$1" ]; then cd $1; fi
 }
 
 function gitkr()
@@ -131,6 +160,12 @@ function cdnew()
 {
   mkdir -p $1
   cd $1
+}
+
+function pushdnew()
+{
+  mkdir -p $1
+  pushd $1
 }
 
 function mvimit()
@@ -173,6 +208,11 @@ function gitpushthis()
   git push origin `git symbolic-ref --short HEAD` $@
 }
 
+function gpt()
+{
+  git push origin `git symbolic-ref --short HEAD` $@
+}
+
 function gitpushup()
 {
   git push -u origin `git symbolic-ref --short HEAD`
@@ -183,10 +223,35 @@ function gitrebasevs()
   git rebase -i `gitlogvs $1 | head -1 | head -c 42 | tail -c 40`^
 }
 
+#function godot()
+#
+#  if [ "$1" ]; then
+#    # project filepath given
+#    if [ -f "$1/project.godot" ]; then
+#      /Users/abe/Projects/GDBuild/Libraries/godot/bin/godot.macos.editor.arm64 "$1/project.godot";
+#      #open -a /Applications/Godot.app "$1/project.godot";
+#    else
+#      /Users/abe/Projects/GDBuild/Libraries/godot/bin/godot.macos.editor.arm64 "$1";
+#      #open -a /Applications/Godot.app "$1";
+#    fi
+#  else # no arg; just run godot
+#    /Users/abe/Projects/GDBuild/Libraries/godot/bin/godot.macos.editor.arm64
+#    #open /Applications/Godot.app;
+#  fi
+#
+#  #if [ -f "project.godot" ]; then
+#  #  echo "project exists";
+#  #else
+#  #  echo "no bueno";
+#  #fi
+#
+
 source /Users/abe/Library/emsdk/emsdk_env.sh >& /dev/null
 
 export ANDROID_HOME=~/Library/Android/sdk
 export ANDROID_SDK_ROOT=~/Library/Android/sdk
+export ANDROID_NDK_ROOT=~/Library/Android/sdk/ndk/27.0.12077973
+
 export PATH=$ANDROID_HOME/cmdline-tools/latest/bin/:$PATH
 export PATH=$ANDROID_HOME/emulator/:$PATH
 export PATH=$ANDROID_HOME/platform-tools/:$PATH
@@ -194,7 +259,7 @@ export PATH=$ANDROID_HOME/platform-tools/:$PATH
 export VISUAL=vim
 export EDITOR="$VISUAL"
 
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 export PATH="/opt/morlock/bin:$PATH"
 
 # Auto SSH/SFTP login:
@@ -206,6 +271,7 @@ export PATH="/opt/morlock/bin:$PATH"
 #
 #For compilers to find openjdk you may need to set:
 #  export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
+export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
@@ -213,3 +279,17 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
+#export GODOT_VERSION_STATUS=rc1
+export GODOT_EXE="/Applications/Godot.app"
+#export GODOT_EXE="/Applications/Godot-v4.2.1.app"
+#export GODOT_EXE="/Applications/Godot-v4.3-dev1.app"
+#export GODOT_EXE="/Users/abe/Projects/GDBuild/Libraries/godot/bin/godot.macos.editor.arm64"
+
+export PATH=/Applications/Unity/Hub/Editor/6000.0.22f1/Unity.app/Contents/NetCoreRuntime/:$PATH
+nvm use --lts > /dev/null
+#export PATH=$PATH:`npm config get prefix`/bin
+#
+export BACKENDLESS_APP_ID="63118C1B-7608-4CA6-BEE6-AA292D079C9D"
+export BACKENDLESS_REST_KEY="06082F15-E204-4684-A72B-CB1ED72B13C7"
+
+export PATH="$HOME/.local/bin:$PATH"
