@@ -360,5 +360,5 @@ endif
 
 call plug#begin()
 Plug 'leafOfTree/vim-svelte-plugin'
-Plug 'leafgarland/typescript-vim'
+Plug 'HerringtonDarkholme/yats.vim'
 call plug#end()
